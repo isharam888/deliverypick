@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "3.1"
+metadata:
+  name: com.atg.retso.deliverypick
+type: application
+framework:
+  name: SAPUI5
+  version: 1.129.0
+  libraries:
+    - name: sap.m
+    - name: sap.ui.core
+    - name: sap.ushell
+    - name: themelib_sap_horizon
+server:
+  customMiddleware:
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        component: com.atg.retso.deliverypick
+        ui5Theme: sap_horizon
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertError: true
+        backend:
+          - path: /sap
+            url: https://vhltvdwdwd01.sap.atg.altayer.com:44380
+            client: '300'
+          - url: https://vhltvdwdwd01.sap.atg.altayer.com:44380/
+            client: '300'
+            path: /sap/opu/odata4/sap/z_ui_rtr_deliverypick_o4/srvd/sap/z_ui_rtr_deliverypicking/0001/
+          - url: https://vhltvdwdwd01.sap.atg.altayer.com:44380/
+            client: '300'
+            path: /sap/opu/odata/sap/API_OUTBOUND_DELIVERY_SRV;v=0002/
+    - name: sap-fe-mockserver
+      beforeMiddleware: csp
+      configuration:
+        mountPath: /
+        services:
+          - urlPath: /sap/opu/odata/sap/LE_SHP_DELIVERY_PICK
+            metadataPath: ./webapp/localService/mainService/metadata.xml
+            mockdataPath: ./webapp/localService/mainService/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata4/sap/z_ui_rtr_deliverypick_o4/srvd/sap/z_ui_rtr_deliverypicking/0001
+            metadataPath: ./webapp/localService/validateDeliveryItm/metadata.xml
+            mockdataPath: ./webapp/localService/validateDeliveryItm/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/API_OUTBOUND_DELIVERY_SRV;v=0002
+            metadataPath: ./webapp/localService/sap/metadata.xml
+            mockdataPath: ./webapp/localService/sap/data
+            generateMockData: true
+        annotations: []

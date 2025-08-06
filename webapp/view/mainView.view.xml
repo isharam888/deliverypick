@@ -1,0 +1,107 @@
+<!-- <mvc:View controllerName="com.atg.retso.deliverypick.controller.mainView"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    </Page>
+</mvc:View> -->
+
+<mvc:View controllerName="com.atg.retso.deliverypick.controller.mainView"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns:ndc="sap.ndc"
+	xmlns:t="sap.ui.table"
+	xmlns:p="sap.m.plugins"
+	xmlns:l="sap.ui.layout"
+	xmlns="sap.m"
+    displayBlock="true">
+	<Page id="page" title="{i18n>title}">
+		<content>
+			<VBox class="sapUIResponsiveMarging">
+				<HBox alignItems="Center" class="sapUiTinyMarginBegin">
+					<Label text="Delivery" labelFor="delivery" width="6rem"/>
+                    <Input placeholder="Select Delivery" value="{deliveryModel>/selectedDelivery/VBELN}" showValueHelp="true" valueHelpOnly="true" valueHelpRequest="onValueHelpRequest" showSuggestion="true" suggest="onSuggestDelivery" suggestionItems="{path: 'deliveryModel>/deliHdr'}" editable="true" width="250px">
+						<suggestionItems>
+							<core:Item text="{deliveryModel>/VBELN}}" />
+						</suggestionItems>
+					</Input>
+				</HBox>
+                <!-- <HBox alignItems="Center" class="sapUiTinyMarginBegin">
+                    <Label text="Delivery Tmp" labelFor="delivery" width="6rem"/>
+                    <Input id="productInput" type="Text" value="Astro Phone 6" placeholder="Enter Product ..." showValueHelp="true" valueHelpOnly="true" valueHelpRequest=".onValueHelpRequest1" class="sapUiSmallMarginBottom" width="15rem" />
+                </HBox> -->
+            </VBox>
+			<VBox class="sapUIResponsiveMarging" >
+				<HBox alignItems="Center" class="sapUiTinyMarginBegin">
+					<Label text="Picking Status" labelFor="pickingStatus" width="6rem"/>
+					<Input
+			        width="250px"
+			        class="sapUIResponsiveMarging" 
+                    enabled="false"
+					value="{deliveryModel>/pickingStatus}"
+                />
+				</HBox>
+			</VBox>
+			<VBox class="sapUiSmallMargin" >
+				<HBox alignItems="Center">
+					<Label text="Scan Result:"/>
+					<Text id="sampleBarcodeScannerResult" text="{/lastScanned}" class="sapUiTinyMarginBegin"/>
+				</HBox>
+			</VBox>
+			<HBox >
+				<core:Icon src="sap-icon://supplier" size="3rem" class="sapUiMediumMarginBegin" color="#1C4C98" />
+				<!-- <Label text="Picking" class="sapUiSmallMargin"/> -->
+				<Text text="{= (${deliveryModel>/pickedCount} || 0) + ' of ' +(${deliveryModel>/totalCount} || 0) + ' Picking'}" class="sapUiSmallMargin"/>
+				<core:Icon src="sap-icon://shipping-status" size="3rem" class="size5" color="{= ${deliveryModel>/isFullyPicked} ? '#2e7d32' : '#1C4C98' }" />
+				<Label text="{= ${deliveryModel>/isFullyPicked} ? 'GI ready' : 'GI not ready' }" class="sapUiSmallMargin"/>
+			</HBox>
+			<VBox>
+				<Table id="materialTable" items="{deliveryModel>/deliveryItems}" class="sapUIResponsiveMarging" growing="true" width="100%">
+					<columns>
+						<Column demandPopin="true">
+							<Text text="Item"/>
+						</Column>
+						<Column>
+							<Text text="Material"/>
+						</Column>
+						<Column>
+							<Text text="Delivery Qty"/>
+						</Column>
+						<Column>
+							<Text text="Picking Qty" editable="true"/>
+						</Column>
+					</columns>
+					<items>
+						<ColumnListItem vAlign="Middle">
+							<cells>
+								<Text text="{= parseInt(${deliveryModel>ItemID}, 10)}" />
+								<Text text="{deliveryModel>ItemName}" />
+								<Text text="{deliveryModel>OriginalQuantity}"/>	
+								<Input id="test" value="{deliveryModel>PickedQuantity}" editable="{= ${deliveryModel>/selectedDelivery/PGISTATUS} !== 'B' }" change=".onQtyChange"/>					
+							</cells>
+						</ColumnListItem>
+					</items>
+				</Table>
+			</VBox>
+		</content>
+		<footer>
+			<Toolbar justifyContent="SpaceAround">
+				<ToolbarSpacer />
+				<!-- <Button text="Submit" press=".onSubmit" type="Emphasized" enabled="{deliveryModel>/isFullyPicked}" tooltip="{= ${deliveryModel>/isFullyPicked} ? '' : 'Complete picking to enable submit'}"/> -->
+				<Button text="Submit" press=".onSubmit" type="Emphasized" tooltip="{= ${deliveryModel>/isFullyPicked} ? '' : 'Complete picking to enable submit'}"/>
+				<ToolbarSpacer />
+				<Button text="New Box" press=".onNewBox" type="Emphasized" enabled="{deliveryModel>/pickedCount != 0}" tooltip="{= ${deliveryModel>/pickedCount} ? '' : 'Pick at least one item to enable New Box'}"/>
+				<ToolbarSpacer />
+				<ndc:BarcodeScannerButton
+			        id="sampleBarcodeScannerButton"
+			        scanSuccess="onScanSuccess"
+			        scanFail="onScanError"
+			        inputLiveUpdate="onScanLiveupdate"
+			        dialogTitle="Scan UPC"
+		       />
+				<ToolbarSpacer />
+				<Button text="Print" press=".onPrint" type="Emphasized"/>
+				<ToolbarSpacer />
+			</Toolbar>
+		</footer>
+	</Page>
+</mvc:View>

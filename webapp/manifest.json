@@ -1,0 +1,149 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "com.atg.retso.deliverypick",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.17.4",
+      "toolsId": "6d9e2c7c-0211-4a87-8290-19d0b74eb236"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/LE_SHP_DELIVERY_PICK/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "validateDeliveryItm": {
+        "uri": "/sap/opu/odata4/sap/z_ui_rtr_deliverypick_o4/srvd/sap/z_ui_rtr_deliverypicking/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/validateDeliveryItm/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      },
+      "handlingUnit": {
+        "uri": "/sap/opu/odata/sap/API_OUTBOUND_DELIVERY_SRV;v=0002/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/sap/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.120.14",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.atg.retso.deliverypick.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "defaultUpdateMethod": "PUT"
+        }
+      },
+      "validateDeliveryItm": {
+        "dataSource": "validateDeliveryItm",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "handlingUnit": {
+        "dataSource": "sap",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.atg.retso.deliverypick.view",
+        "async": true,
+        "viewPath": "com.atg.retso.deliverypick.view"
+      },
+      "routes": [
+        {
+          "name": "RoutemainView",
+          "pattern": ":?query:",
+          "target": [
+            "TargetmainView"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetmainView": {
+          "id": "mainView",
+          "name": "mainView"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.atg.retso.deliverypick.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

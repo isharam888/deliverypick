@@ -1,0 +1,34 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:l="sap.m.list">
+  <Dialog
+    id="deliveryHelpDialog"
+    title="Select Delivery"
+    contentWidth="500px"
+    contentHeight="400px"
+    draggable="true"
+    resizable="true">
+
+    <VBox class="sapUiSmallMargin">
+      <SearchField
+        placeholder="Search Delivery Number"
+        liveChange="onSearchDelivery"
+        width="100%" />
+
+      <List
+        id="deliveryList"
+        items="{/VL_SH_H_VMVLA_SHP_ODATA}"
+        mode="SingleSelectMaster" 
+        includeItemInSelection="true"       
+        selectionChange="onDeliverySelect">
+
+        <StandardListItem
+          title="{VBELN}"
+          description="{KOSTK_NAME}" />
+      </List>
+    </VBox>
+
+    <endButton>
+      <Button text="Close" press="onCloseDeliveryDialog" />
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>
+
